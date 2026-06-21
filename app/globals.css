@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "Inter", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+html,
+body {
+  background-color: #f4f1e8;
+  color: #0a0a0a;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #bfa37a;
+  color: #0a0a0a;
+}
+
+/* thin custom scrollbar to keep the cinematic feel */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f4f1e8;
+}
+::-webkit-scrollbar-thumb {
+  background: #bfa37a;
+  border-radius: 0;
+}
+
+/* Film grain texture used as an ambient overlay on dark sections */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* Viewfinder corner brackets — recurring motif on hovered media */
+.frame-corners::before,
+.frame-corners::after,
+.frame-corners > .fc-tl,
+.frame-corners > .fc-br {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: #bfa37a;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 10;
+}
+.frame-corners:hover::before,
+.frame-corners:hover::after,
+.frame-corners:hover > .fc-tl,
+.frame-corners:hover > .fc-br {
+  opacity: 1;
+}
+.frame-corners::before {
+  top: 14px;
+  left: 14px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.frame-corners::after {
+  bottom: 14px;
+  right: 14px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+.split-line {
+  overflow: hidden;
+  display: block;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
